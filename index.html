@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Streaming Platform</title>
+
+<style>
+body{
+  margin:0;
+  font-family:sans-serif;
+  background: linear-gradient(135deg,#a5d8ff,#fbcfe8);
+}
+
+header{
+  padding:20px;
+  font-size:24px;
+  text-align:center;
+  color:white;
+  background: rgba(0,0,0,0.3);
+}
+
+.genres{
+  text-align:center;
+  margin:15px;
+}
+
+.genres button{
+  margin:5px;
+  padding:8px 15px;
+  border:none;
+  border-radius:20px;
+  background: linear-gradient(45deg,#60a5fa,#f472b6);
+  color:white;
+  cursor:pointer;
+}
+
+.movies{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+}
+
+.movie{
+  width:170px;
+  margin:10px;
+  cursor:pointer;
+  text-align:center;
+  transition:0.3s;
+}
+
+.movie:hover{
+  transform:scale(1.08);
+}
+
+.movie img{
+  width:100%;
+  border-radius:10px;
+}
+
+.title{
+  margin-top:5px;
+  font-size:14px;
+  font-weight:bold;
+}
+
+/* PLAYER */
+.player{
+  position:fixed;
+  top:0;left:0;
+  width:100%;
+  height:100%;
+  background:rgba(0,0,0,0.95);
+  display:none;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+}
+
+iframe{
+  width:80%;
+  height:450px;
+  border-radius:10px;
+}
+
+button.close{
+  margin-top:10px;
+  padding:10px 20px;
+  background:red;
+  border:none;
+  color:white;
+  cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<header>🎬 Streaming Platform</header>
+
+<div class="genres">
+  <button onclick="filterGenre('all')">All</button>
+  <button onclick="filterGenre('music')">Music</button>
+  <button onclick="filterGenre('viral')">Viral</button>
+  <button onclick="filterGenre('classic')">Classic</button>
+  <button onclick="filterGenre('random')">Random</button>
+  <button onclick="filterGenre('entertainment')">Entertainment</button>
+</div>
+
+<div class="movies" id="list"></div>
+
+<!-- PLAYER -->
+<div class="player" id="player">
+  <iframe id="video" src="" allow="autoplay" allowfullscreen></iframe>
+  <button class="close" onclick="closePlayer()">Tutup</button>
+</div>
+
+<script>
+const movies = [
+
+/* MUSIC */
+{title:"Ed Sheeran - Perfect",genre:"music",poster:"https://picsum.photos/200/300?1",video:"https://www.youtube.com/embed/2Vv-BfVoq4g"},
+{title:"Despacito",genre:"music",poster:"https://picsum.photos/200/300?2",video:"https://www.youtube.com/embed/kJQP7kiw5Fk"},
+
+/* VIRAL */
+{title:"Me at the zoo",genre:"viral",poster:"https://picsum.photos/200/300?3",video:"https://www.youtube.com/embed/jNQXAC9IVRw"},
+{title:"Bohemian Rhapsody Muppets",genre:"viral",poster:"https://picsum.photos/200/300?4",video:"https://www.youtube.com/embed/tgbNymZ7vqY"},
+
+/* CLASSIC */
+{title:"Big Buck Bunny",genre:"classic",poster:"https://picsum.photos/200/300?5",video:"https://www.youtube.com/embed/aqz-KE-bpKQ"},
+{title:"Lost In The City",genre:"classic",poster:"https://picsum.photos/200/300?6",video:"https://www.youtube.com/embed/ysz5S6PUM-U"},
+
+/* RANDOM */
+{title:"Sample Video",genre:"random",poster:"https://picsum.photos/200/300?7",video:"https://www.youtube.com/embed/ScMzIvxBSi4"},
+{title:"Flein On Ya",genre:"random",poster:"https://picsum.photos/200/300?8",video:"https://www.youtube.com/embed/3JZ_D3ELwOQ"},
+
+/* ENTERTAINMENT */
+{title:"Uptown Funk",genre:"entertainment",poster:"https://picsum.photos/200/300?9",video:"https://www.youtube.com/embed/OPf0YbXqDm0"},
+{title:"All Star",genre:"entertainment",poster:"https://picsum.photos/200/300?10",video:"https://www.youtube.com/embed/L_jWHffIx5E"}
+
+];
+
+const list = document.getElementById("list");
+const player = document.getElementById("player");
+const video = document.getElementById("video");
+
+function showMovies(filter="all"){
+  list.innerHTML="";
+  movies.forEach(m=>{
+    if(filter==="all"||m.genre===filter){
+      const div=document.createElement("div");
+      div.className="movie";
+
+      div.innerHTML=`
+        <img src="${m.poster}">
+        <div class="title">${m.title}</div>
+      `;
+
+      div.onclick=()=>{
+        video.src=m.video+"?autoplay=1";
+        player.style.display="flex";
+      };
+
+      list.appendChild(div);
+    }
+  });
+}
+
+function filterGenre(g){
+  showMovies(g);
+}
+
+function closePlayer(){
+  player.style.display="none";
+  video.src="";
+}
+
+showMovies();
+</script>
+
+</body>
+</html>
